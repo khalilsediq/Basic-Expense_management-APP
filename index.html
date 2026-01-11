@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Expense Tracker</title>
+    <link rel="stylesheet" href="style.css">
+   
+  </head>
+  <body>
+    <div class="container">
+      <header
+        style="
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          margin-bottom: 20px;
+        "
+      >
+        <h1>Expense Tracker</h1>
+        <select
+          id="currency-selector"
+          onchange="updateCurrency()"
+          style="padding: 5px; border-radius: 5px; border: 1px solid #ddd"
+        >
+          <option value="$">USD ($)</option>
+          <option value="€">EUR (€)</option>
+          <option value="£">GBP (£)</option>
+          <option value="₹">INR (₹)</option>
+          <option value="¥">JPY (¥)</option>
+        </select>
+      </header>
+
+      <!-- Input Form -->
+      <div class="expense-form">
+        <div class="form-group">
+          <label for="amount"
+            >Amount (<span id="currency-label">$</span>)</label
+          >
+          <input
+            type="number"
+            id="amount"
+            placeholder="e.g. 50"
+            min="0"
+            step="0.01"
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="category">Category</label>
+          <select id="category">
+            <option value="Food">Food</option>
+            <option value="Petrol">Petrol</option>
+            <option value="Shopping">Shopping</option>
+            <option value="Haircut">Haircut</option>
+            <option value="Other">Other Expense</option>
+            <option value="Loan">Loan</option>
+            <option value="Health">Health</option>
+            <option value="Travel">Travel</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="description">Description</label>
+          <input
+            type="text"
+            id="description"
+            placeholder="e.g. Lunch at Cafe"
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="date">Date</label>
+          <input type="date" id="date" />
+        </div>
+
+        <div style="display: flex; gap: 10px">
+          <button
+            type="button"
+            id="add-btn"
+            onclick="addOrUpdateExpense()"
+            style="flex: 1"
+          >
+            Add Expense
+          </button>
+          <button
+            type="button"
+            id="cancel-btn"
+            onclick="resetForm()"
+            style="
+              flex: 1;
+              background-color: #95a5a6;
+              color: white;
+              border: none;
+              padding: 12px;
+              border-radius: 8px;
+              font-weight: bold;
+              cursor: pointer;
+              display: none;
+            "
+          >
+            Cancel
+          </button>
+        </div>
+      </div>
+
+      <!-- Expense List -->
+      <div id="expense-list" class="expense-list">
+        <!-- Expenses will appear here -->
+      </div>
+
+      <!-- Total Display -->
+      <div class="total-display" style="margin-top: auto">
+        Total: <span id="total-currency">$</span
+        ><span id="total-amount">0.00</span>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+   
+
+  </body>
+</html>

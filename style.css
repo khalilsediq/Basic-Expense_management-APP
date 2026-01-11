@@ -1,0 +1,210 @@
+ /* CSS Variables for theme colors */
+      :root {
+        --bg-color: #f4f7f6;
+        --primary-color: #4a90e2;
+        --secondary-color: #ffffff;
+        --text-color: #333;
+        --border-radius: 12px;
+        --box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        --danger-color: #e74c3c;
+        --edit-color: #f39c12;
+      }
+
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        background-color: var(--bg-color);
+        color: var(--text-color);
+        display: flex;
+        justify-content: center;
+        min-height: 100vh;
+        margin: 0;
+        padding: 20px;
+      }
+
+      .container {
+        width: 100%;
+        max-width: 500px;
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+      }
+
+      header {
+        text-align: center;
+        margin-bottom: 10px;
+      }
+
+      h1 {
+        color: var(--primary-color);
+        margin: 0;
+        font-size: 2rem;
+      }
+
+      /* Form Styling */
+      .expense-form {
+        background: var(--secondary-color);
+        padding: 20px;
+        border-radius: var(--border-radius);
+        box-shadow: var(--box-shadow);
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+      }
+
+      .form-group {
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+      }
+
+      label {
+        font-weight: 600;
+        font-size: 0.9rem;
+        color: #555;
+      }
+
+      input,
+      select {
+        padding: 10px;
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        font-size: 1rem;
+        outline: none;
+        transition: border-color 0.3s;
+      }
+
+      input:focus,
+      select:focus {
+        border-color: var(--primary-color);
+      }
+
+      button#add-btn {
+        background-color: var(--primary-color);
+        color: white;
+        border: none;
+        padding: 12px;
+        border-radius: 8px;
+        font-size: 1rem;
+        font-weight: bold;
+        cursor: pointer;
+        transition: background 0.3s;
+        margin-top: 10px;
+      }
+
+      button#add-btn:hover {
+        background-color: #357abd;
+      }
+
+      /* Total Section */
+      .total-display {
+        background: var(--secondary-color);
+        padding: 15px;
+        border-radius: var(--border-radius);
+        box-shadow: var(--box-shadow);
+        text-align: center;
+        font-size: 1.2rem;
+        font-weight: bold;
+        color: #2c3e50;
+      }
+
+      #total-amount {
+        color: var(--primary-color);
+        font-size: 1.5rem;
+      }
+
+      /* List Section */
+      .expense-list {
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+      }
+
+      .expense-card {
+        background: var(--secondary-color);
+        padding: 20px;
+        border-radius: var(--border-radius);
+        box-shadow: var(--box-shadow);
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        position: relative;
+        border-left: 5px solid var(--primary-color);
+      }
+
+      .card-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .category-badge {
+        background-color: #e8f0fe;
+        color: var(--primary-color);
+        padding: 4px 10px;
+        border-radius: 20px;
+        font-size: 0.8rem;
+        font-weight: bold;
+        text-transform: uppercase;
+      }
+
+      .expense-date {
+        font-size: 0.85rem;
+        color: #888;
+      }
+
+      .card-body {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .expense-desc {
+        font-size: 1.1rem;
+        font-weight: 500;
+      }
+
+      .expense-amount {
+        font-size: 1.2rem;
+        font-weight: bold;
+        color: #2c3e50;
+      }
+
+      .card-actions {
+        display: flex;
+        justify-content: flex-end;
+        gap: 10px;
+        margin-top: 10px;
+        padding-top: 10px;
+        border-top: 1px solid #eee;
+      }
+
+      .action-btn {
+        border: none;
+        padding: 6px 12px;
+        border-radius: 6px;
+        cursor: pointer;
+        font-size: 0.85rem;
+        transition: opacity 0.3s;
+      }
+
+      .edit-btn {
+        background-color: var(--edit-color);
+        color: white;
+      }
+
+      .delete-btn {
+        background-color: var(--danger-color);
+        color: white;
+      }
+
+      .action-btn:hover {
+        opacity: 0.8;
+      }
+
+      /* Empty state */
+      .empty-state {
+        text-align: center;
+        color: #888;
+        margin-top: 20px;
+        font-style: italic;
+      }
